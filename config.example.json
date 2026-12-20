@@ -1,0 +1,12 @@
+{
+  "interval_seconds": 300,
+  "sites": [
+    {"id": "primary", "name": "示例上游", "url": "https://provider.example.org", "key_env": "UPSTREAM_KEY", "source": "wallet", "warning": 100, "critical": 40, "demo_balance": 75},
+    {"id": "other", "name": "示例额度", "url": "https://second.example.org/v1", "key_env": "OTHER_KEY", "source": "quota", "warning": 20, "critical": 5, "demo_balance": 4}
+  ],
+  "channels": [
+    {"id": "ops", "type": "dingtalk", "url_env": "ALERT_ROBOT_URL"},
+    {"id": "email", "type": "smtp", "host": "smtp.example.org", "port": 465, "starttls": false,
+     "user_env": "MAIL_USER", "password_env": "MAIL_PASSWORD", "from_env": "MAIL_FROM", "to_env": "MAIL_TO"}
+  ]
+}
