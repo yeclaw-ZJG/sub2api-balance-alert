@@ -45,6 +45,31 @@ class Tests(unittest.TestCase):
             b.parse({"unit": "USD", "subscription": {}, "remaining": 9}), ("subscription", 9)
         )
 
+    def test_usage_032_subscription_window(self):
+        response = {
+            "mode": "unrestricted", "unit": "USD", "isValid": True, "remaining": 1.75,
+            "subscription": {"daily_usage_usd": 4, "weekly_usage_usd": 45.25,
+                             "weekly_window_start": "2026-01-05T00:00:00Z"},
+        }
+        self.assertEqual(b.parse(response), ("subscription", b.D("1.75")))
+        for value in (None, -1):
+            with self.assertRaises(b.Invalid):
+                b.parse(dict(response, remaining=value))
+
+    def test_usage_032_exhausted_and_expired(self):
+        response = {
+            "mode": "quota_limited", "unit": "USD", "isValid": True,
+            "status": "quota_exhausted", "quota": {"unit": "USD", "remaining": 0},
+        }
+        self.assertEqual(b.parse(response), ("quota", 0))
+        with self.assertRaises(b.Invalid):
+            b.parse(dict(response, status="expired"))
+
+    def test_usage_032_rate_window_is_not_a_wallet(self):
+        with self.assertRaises(b.Invalid):
+            b.parse({"mode": "quota_limited", "isValid": True, "unit": "USD",
+                     "rate_limits": [{"window": "5h", "remaining": 19}]})
+
     def test_failure_envelope(self):
         data = {"unit": "USD", "balance": 1}
         for envelope in (

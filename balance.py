@@ -126,7 +126,7 @@ def fetch(site):
             {
                 "Accept": "application/json",
                 "Authorization": "Bearer " + secret(site["key_env"]),
-                "User-Agent": "yeclaw-balance/0.1",
+                "User-Agent": "yeclaw-balance/0.2.32",
             },
         )
     )

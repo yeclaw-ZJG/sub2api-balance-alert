@@ -2,9 +2,23 @@
 
 # 上游余额监控与预警系统
 
+**v0.2.32**　[下载独立 ZIP](https://github.com/yeclaw-ZJG/sub2api-balance-alert/releases/download/v0.2.32/sub2api-balance-alert-v0.2.32.zip) · [SHA-256](https://github.com/yeclaw-ZJG/sub2api-balance-alert/releases/download/v0.2.32/sub2api-balance-alert-v0.2.32.zip.sha256) · [发布记录](https://github.com/yeclaw-ZJG/sub2api-balance-alert/releases/tag/v0.2.32)
+
+下载 ZIP 和同名校验文件，在两份文件所在的目录执行以下命令。后面的示例均从解压后的项目目录运行。
+
+```sh
+set -eu
+sha256sum -c sub2api-balance-alert-v0.2.32.zip.sha256
+unzip sub2api-balance-alert-v0.2.32.zip
+cd sub2api-balance-alert-v0.2.32
+sha256sum -c SHA256SUMS
+```
+
+核对官方 `GET /v1/usage` 的钱包、密钥额度和订阅响应。仅有速率窗口、无限订阅、过期密钥及缺少额度均不会误报为低余额。继续使用原状态文件和站点 ID，保留各通知渠道独立的提醒状态。
+
 一个 Python 脚本监控多个 Sub2API 上游。按站点分别设置普通线和紧急线，支持邮件和钉钉机器人。恢复后重新布防，进程重启后仍记得已发过的提醒。
 
-**只需 Python 3.10+ 标准库**，无需数据库账号，不修改 Sub2API。以 v0.2.30 的 `GET /v1/usage` 为对照。支持钱包余额、单个密钥额度和有明确余额的订阅，单位 USD。
+**只需 Python 3.10+ 标准库**，无需数据库账号，不修改 Sub2API。以 v0.2.32 的 `GET /v1/usage` 为对照。支持钱包余额、单个密钥额度和有明确余额的订阅，单位 USD。
 
 ## 先离线试跑
 
@@ -53,4 +67,4 @@ python3 balance.py ../private/balance.json --notify --state ../private/balances.
 
 ## 验证与停用
 
-18 项离线测试覆盖响应解析、边界、跨级、恢复、重启、渠道失败重试、SMTP 和机器人回执。测试使用模拟发送器，未访问真实上游或给真实收件人发信。接入后可先用私有测试渠道确认收到提醒。停止进程即可停用，保留状态文件可避免下次重复告警。详见 [来源和许可](NOTICE.md)。
+21 项离线测试覆盖响应解析、边界、跨级、恢复、重启、渠道失败重试、SMTP 和机器人回执。另以官方 v0.2.32 的用量处理函数生成 9 种合成响应，并通过本地 HTTPS 校验余额读取。测试使用模拟发送器，未访问真实上游或给真实收件人发信。接入后可先用私有测试渠道确认收到提醒。停止进程即可停用，保留状态文件可避免下次重复告警。详见 [来源和许可](NOTICE.md)。
